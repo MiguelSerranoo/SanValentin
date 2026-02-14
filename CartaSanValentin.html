@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Slideshow mejorado - múltiples fotos moviéndose */
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .slide {
+            position: absolute;
+            width: 400px;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: float-and-fade 20s infinite;
+        }
+
+        /* Cada foto tendrá su propia animación y posición */
+        .slide:nth-child(1) {
+            animation: float1 25s infinite ease-in-out;
+            animation-delay: 0s;
+        }
+
+        .slide:nth-child(2) {
+            animation: float2 30s infinite ease-in-out;
+            animation-delay: 2s;
+        }
+
+        .slide:nth-child(3) {
+            animation: float3 28s infinite ease-in-out;
+            animation-delay: 4s;
+        }
+
+        .slide:nth-child(4) {
+            animation: float4 32s infinite ease-in-out;
+            animation-delay: 6s;
+        }
+
+        .slide:nth-child(5) {
+            animation: float5 26s infinite ease-in-out;
+            animation-delay: 8s;
+        }
+
+        .slide:nth-child(6) {
+            animation: float6 29s infinite ease-in-out;
+            animation-delay: 10s;
+        }
+
+        .slide:nth-child(7) {
+            animation: float7 27s infinite ease-in-out;
+            animation-delay: 12s;
+        }
+
+        .slide:nth-child(8) {
+            animation: float8 31s infinite ease-in-out;
+            animation-delay: 14s;
+        }
+
+        .slide:nth-child(9) {
+            animation: float9 24s infinite ease-in-out;
+            animation-delay: 16s;
+        }
+
+        .slide:nth-child(10) {
+            animation: float10 33s infinite ease-in-out;
+            animation-delay: 18s;
+        }
+
+        /* Animaciones de movimiento para cada foto */
+        @keyframes float1 {
+            0% {
+                transform: translate(-200px, -200px) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(calc(100vw - 200px), calc(50vh - 150px)) rotate(5deg) scale(1);
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(-200px, calc(100vh + 200px)) rotate(10deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float2 {
+            0% {
+                transform: translate(100vw, -200px) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(10%, calc(40vh)) rotate(-8deg) scale(1.1);
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(-300px, -200px) rotate(-15deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float3 {
+            0% {
+                transform: translate(50vw, 100vh) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.75;
+            }
+            50% {
+                transform: translate(70vw, 20vh) rotate(12deg) scale(1);
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate(100vw, -300px) rotate(20deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float4 {
+            0% {
+                transform: translate(-300px, 50vh) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translate(50vw, 60vh) rotate(-10deg) scale(1.05);
+                opacity: 0.75;
+            }
+            90% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translate(calc(100vw + 200px), 30vh) rotate(-18deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float5 {
+            0% {
+                transform: translate(30vw, -300px) rotate(0deg) scale(0.95);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(20vw, 70vh) rotate(7deg) scale(1);
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(80vw, calc(100vh + 300px)) rotate(15deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float6 {
+            0% {
+                transform: translate(calc(100vw + 200px), 70vh) rotate(0deg) scale(0.88);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.68;
+            }
+            50% {
+                transform: translate(40vw, 10vh) rotate(-12deg) scale(1);
+                opacity: 0.78;
+            }
+            90% {
+                opacity: 0.68;
+            }
+            100% {
+                transform: translate(-400px, calc(100vh + 200px)) rotate(-20deg) scale(0.88);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float7 {
+            0% {
+                transform: translate(60vw, -250px) rotate(0deg) scale(0.92);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.72;
+            }
+            50% {
+                transform: translate(15vw, 45vh) rotate(9deg) scale(1.02);
+                opacity: 0.82;
+            }
+            90% {
+                opacity: 0.72;
+            }
+            100% {
+                transform: translate(-350px, 80vh) rotate(18deg) scale(0.92);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float8 {
+            0% {
+                transform: translate(-250px, 30vh) rotate(0deg) scale(0.87);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.67;
+            }
+            50% {
+                transform: translate(65vw, 55vh) rotate(-14deg) scale(1.08);
+                opacity: 0.77;
+            }
+            90% {
+                opacity: 0.67;
+            }
+            100% {
+                transform: translate(calc(100vw + 250px), 10vh) rotate(-22deg) scale(0.87);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float9 {
+            0% {
+                transform: translate(75vw, calc(100vh + 200px)) rotate(0deg) scale(0.93);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.73;
+            }
+            50% {
+                transform: translate(35vw, 25vh) rotate(11deg) scale(0.98);
+                opacity: 0.83;
+            }
+            90% {
+                opacity: 0.73;
+            }
+            100% {
+                transform: translate(calc(100vw + 300px), -250px) rotate(25deg) scale(0.93);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float10 {
+            0% {
+                transform: translate(calc(100vw + 300px), 40vh) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(25vw, 65vh) rotate(-9deg) scale(1.05);
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(-450px, -200px) rotate(-17deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive para las fotos */
+        @media (max-width: 768px) {
+            .slide {
+                width: 250px;
+                height: 188px;
+            }
+        }
+
+        /* Overlay suave para que se vean bien el sobre y las fotos */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 30, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 0;
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        /* El sobre mejorado */
+        .envelope-wrapper {
+            cursor: pointer;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        .envelope {
+            width: 350px;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.6s ease;
+        }
+
+        .envelope.open {
+            transform: translateY(-50px);
+        }
+
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a574 100%);
+            border-radius: 5px;
+            position: absolute;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-lines {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+        }
+
+        .envelope-line {
+            height: 1px;
+            background: rgba(139, 69, 19, 0.2);
+            margin: 12px 0;
+        }
+
+        .envelope-flap {
+            width: 100%;
+            height: 110px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 10;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-flap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 110px solid #d4a574;
+        }
+
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 110px solid #c9a068;
+            filter: brightness(0.95);
+        }
+
+        .stamp {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 2px dashed #b8787e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 11;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .heart {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            z-index: 5;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        .instruction {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            font-size: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* La carta */
+        .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to bottom, #fffef9 0%, #f5f3ed 100%);
+            padding: 40px 35px;
+            border-radius: 10px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            border: 1px solid #e8e1d5;
+        }
+
+        .letter.show {
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #b8787e;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-content {
+            line-height: 1.8;
+            color: #4a4a4a;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #b8787e;
+            font-size: 18px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #c99090;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-btn:hover {
+            background: #b8787e;
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 280px;
+                height: 176px;
+            }
+
+            .envelope-flap {
+                height: 88px;
+            }
+
+            .envelope-flap::before,
+            .envelope-flap::after {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 88px solid #d4a574;
+            }
+
+            .envelope-flap::after {
+                border-top-color: #c9a068;
+            }
+
+            .stamp {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                top: 12px;
+                right: 15px;
+            }
+
+            .heart {
+                font-size: 40px;
+            }
+
+            .letter {
+                padding: 30px 25px;
+            }
+
+            .letter-header {
+                font-size: 24px;
+            }
+
+            .letter-content {
+                font-size: 15px;
+            }
+        }
+
+        /* Decoración de corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fotos moviéndose por la pantalla -->
+    <div class="slideshow">
+        <!-- 
+        ╔════════════════════════════════════════════════════════════════╗
+        ║  📸 INSTRUCCIONES PARA PONER TUS 10 FOTOS:                    ║
+        ║                                                                 ║
+        ║  Reemplaza cada línea que dice:                                ║
+        ║  background-image: url('TU_FOTO_AQUI.jpg');                   ║
+        ║                                                                 ║
+        ║  Por el nombre de tu foto, por ejemplo:                        ║
+        ║  background-image: url('foto1.jpg');                          ║
+        ║                                                                 ║
+        ║  IMPORTANTE: Las fotos deben estar en la MISMA CARPETA        ║
+        ║  que este archivo HTML.                                        ║
+        ║                                                                 ║
+        ║  Por ejemplo, si tienes:                                       ║
+        ║  - carta_10_fotos.html  (este archivo)                        ║
+        ║  - foto1.jpg                                                   ║
+        ║  - foto2.jpg                                                   ║
+        ║  - foto3.jpg                                                   ║
+        ║  - foto4.jpg                                                   ║
+        ║  - foto5.jpg                                                   ║
+        ║  - foto6.jpg                                                   ║
+        ║  - foto7.jpg                                                   ║
+        ║  - foto8.jpg                                                   ║
+        ║  - foto9.jpg                                                   ║
+        ║  - foto10.jpg                                                  ║
+        ║                                                                 ║
+        ║  Todos en la misma carpeta ✓                                  ║
+        ╚════════════════════════════════════════════════════════════════╝
+        -->
+        
+        <!-- FOTO 1 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu primera foto -->
+        <div class="slide" style="background-image: url('foto1.jpeg');"></div>
+        
+        <!-- FOTO 2 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu segunda foto -->
+        <div class="slide" style="background-image: url('foto2.jpeg');"></div>
+        
+        <!-- FOTO 3 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu tercera foto -->
+        <div class="slide" style="background-image: url('foto3.jpeg');"></div>
+        
+        <!-- FOTO 4 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu cuarta foto -->
+        <div class="slide" style="background-image: url('foto4.jpeg');"></div>
+        
+        <!-- FOTO 5 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu quinta foto -->
+        <div class="slide" style="background-image: url('foto5.jpeg');"></div>
+        
+        <!-- FOTO 6 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu sexta foto -->
+        <div class="slide" style="background-image: url('foto6.jpeg');"></div>
+        
+        <!-- FOTO 7 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu séptima foto -->
+        <div class="slide" style="background-image: url('foto7.jpeg');"></div>
+        
+        <!-- FOTO 8 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu octava foto -->
+        <div class="slide" style="background-image: url('foto8.jpeg');"></div>
+        
+        <!-- FOTO 9 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu novena foto -->
+        <div class="slide" style="background-image: url('foto9.jpeg');"></div>
+        
+        <!-- FOTO 10 - Cambia 'TU_FOTO_AQUI.jpg' por el nombre de tu décima foto -->
+        <div class="slide" style="background-image: url('foto10.jpeg');"></div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope" id="envelope">
+                <div class="envelope-back">
+                    <div class="envelope-lines">
+                        <div class="envelope-line"></div>
+                        <div class="envelope-line"></div>
+                        <div class="envelope-line"></div>
+                    </div>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="stamp">💌</div>
+                <div class="heart">❤️</div>
+            </div>
+            <div class="instruction">Haz clic para abrir</div>
+        </div>
+    </div>
+
+    <!-- La carta -->
+    <div class="letter" id="letter">
+        <button class="close-btn" onclick="closeLetter()">×</button>
+        <div class="letter-header">Para el amor de mi vida ❤️</div>
+        <div class="letter-content">
+            <p>Hola, amor, este es tu regalo de San Valentín. Sí, soy un poco friki, por eso lo he hecho en página web, es lo que tienes que aguantar, pero esto lo hago para decirte y demostrarte lo mucho que te amo, lo mucho que me gusta estar contigo y lo mucho que te añoro cuando no estamos juntos. Sé que últimamente no estamos en nuestros mejores momentos, con la cantidad de cosas que nos pasan, pero como siempre estamos juntos, que es lo que me importa.
+
+Ya vamos a cumplir cuatro años, qué locura pensar en ello. ¿Quién nos diría que llegaríamos a los cuatro años cuando me hice el fuckboy y te dije que no quería nada serio? O cuando lo único que hacíamos era enviarnos guarradas o escribírnoslas, pero supongo que el principio tiene que ser así para tener algo tan bonito y real como lo tenemos ahora.
+
+Me encanta que hayas vuelto a bailar porque sé que te hace muy feliz, y a mí me encanta verte bailar porque no solo lo haces genial, sino que sé que te encanta y te hace feliz, y eso lo disfruto mucho. También que vayas a acabar ya la carrera, eso me fascina, no solo porque, cojones, tienes una carrera, o sea, puedo decir que mi chica es CRIMINÓLOGA, muy fuerte, sino para que se acabe lo peor de esta relación, la distancia, para que vuelvas aquí conmigo todos los días y podamos entrenar juntos, estudiar las oposiciones juntos, ir al cine juntos, jugar a los bolos juntos y un interminable etcétera, JUNTOS, que eso es lo que quiero, estar juntos el resto de nuestras vidas y siempre ser felices juntos.
+
+Y hablando de las oposiciones, qué fuerte, un policía nacional (GEO) y una guardia civil (Mejor investigadora del cuerpo) juntos, eso me hace especialmente feliz, compartir toda la vida juntos y hacer de este mundo algo mejor de lo que es.
+
+Tengo interminables cosas más que decir, pero me quedaría sin cosas que contar en posteriores cartas, por eso, mi amor, hasta aquí la carta de hoy. Te deseo un bonito día de San Valentín, aunque no pueda estar contigo, y que sepas que te amo mucho</p>
+            
+            <div class="letter-signature">
+                Con todo mi amor,<br>
+                Miguel ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir el sobre
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letter');
+            
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                letter.classList.add('show');
+                createFloatingHearts();
+            }, 600);
+        }
+
+        // Función para cerrar la carta
+        function closeLetter() {
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letter');
+            
+            letter.classList.remove('show');
+            
+            setTimeout(() => {
+                envelope.classList.remove('open');
+            }, 300);
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
